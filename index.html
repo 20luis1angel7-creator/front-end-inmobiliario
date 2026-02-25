@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaHabitat Lite</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      NovaHabitat
+      <span>Lite · Panel</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-page="properties">
+        <span>🏠</span> Propiedades
+      </button>
+      <button class="nav-btn" data-page="leads">
+        <span>👥</span> Leads
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <label class="small-label">API URL</label>
+      <input id="apiBase" type="text" value="http://localhost:3000" />
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PROPIEDADES -->
+    <section id="page-properties" class="page active">
+      <div class="page-header">
+        <h1 class="page-title">Propiedades</h1>
+        <button class="btn btn-primary" id="btn-open-prop-modal">+ Nueva</button>
+      </div>
+      <div id="properties-list"></div>
+    </section>
+
+    <!-- LEADS -->
+    <section id="page-leads" class="page">
+      <div class="page-header">
+        <h1 class="page-title">Leads</h1>
+        <button class="btn btn-primary" id="btn-open-lead-modal">+ Nuevo</button>
+      </div>
+      <div id="leads-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL: Nueva Propiedad -->
+<div class="overlay" id="modal-property">
+  <div class="modal">
+    <h2 class="modal-title">Nueva propiedad</h2>
+    <div class="form-group">
+      <label class="small-label">Título</label>
+      <input class="input" id="p-title" type="text" placeholder="Apartamento Centro" />
+    </div>
+    <div class="form-group">
+      <label class="small-label">Dirección</label>
+      <input class="input" id="p-address" type="text" placeholder="Calle 10 #45-20" />
+    </div>
+    <div class="form-group">
+      <label class="small-label">Precio</label>
+      <input class="input" id="p-price" type="number" placeholder="1500000" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-cancel-prop">Cancelar</button>
+      <button class="btn btn-primary" id="btn-save-prop">Crear</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Cambiar Estado Propiedad -->
+<div class="overlay" id="modal-status">
+  <div class="modal">
+    <h2 class="modal-title">Cambiar estado</h2>
+    <input type="hidden" id="status-id" />
+    <div class="form-group">
+      <label class="small-label">Nuevo estado</label>
+      <select class="input" id="status-value">
+        <option value="Available">Available</option>
+        <option value="Reserved">Reserved</option>
+        <option value="Rented">Rented</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="small-label">Cambiado por</label>
+      <input class="input" id="status-by" type="text" placeholder="nombre o email" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-cancel-status">Cancelar</button>
+      <button class="btn btn-primary" id="btn-save-status">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Nuevo Lead -->
+<div class="overlay" id="modal-lead">
+  <div class="modal">
+    <h2 class="modal-title">Nuevo lead</h2>
+    <div class="form-group">
+      <label class="small-label">Nombre</label>
+      <input class="input" id="l-name" type="text" placeholder="Carlos Méndez" />
+    </div>
+    <div class="form-group">
+      <label class="small-label">Email</label>
+      <input class="input" id="l-email" type="email" placeholder="carlos@email.com" />
+    </div>
+    <div class="form-group">
+      <label class="small-label">Presupuesto</label>
+      <input class="input" id="l-budget" type="number" placeholder="2000000" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-cancel-lead">Cancelar</button>
+      <button class="btn btn-primary" id="btn-save-lead">Crear</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Detalle Lead -->
+<div class="overlay" id="modal-lead-detail">
+  <div class="modal modal-wide">
+    <div class="detail-top">
+      <div>
+        <h2 class="modal-title" id="d-name"></h2>
+        <p id="d-email" class="muted"></p>
+      </div>
+      <span id="d-badge" class="badge"></span>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Timeline -->
+      <div>
+        <p class="small-label">Timeline</p>
+        <div id="d-timeline"></div>
+        <div class="interaction-row">
+          <input class="input" id="d-note" placeholder="Agregar nota..." />
+          <button class="btn btn-ghost btn-sm" id="btn-add-note">Agregar</button>
+        </div>
+      </div>
+
+      <!-- Info + Estado -->
+      <div>
+        <p class="small-label">Estado</p>
+        <select class="input" id="d-status">
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="Closed">Closed</option>
+        </select>
+        <button class="btn btn-primary" style="width:100%;margin-top:10px" id="btn-update-status">Actualizar</button>
+
+        <p class="small-label" style="margin-top:20px">Info</p>
+        <div class="info-row"><span class="muted">Presupuesto</span><strong id="d-budget"></strong></div>
+        <div class="info-row"><span class="muted">Creado</span><strong id="d-created"></strong></div>
+        <div class="info-row"><span class="muted">Interacciones</span><strong id="d-count"></strong></div>
+      </div>
+    </div>
+
+    <input type="hidden" id="d-id" />
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="btn-close-detail">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+<script src="api.js"></script>
+<script src="properties.js"></script>
+<script src="leads.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
